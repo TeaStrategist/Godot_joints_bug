@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://k2tyhpqh70pt"]
+
+[ext_resource type="Script" uid="uid://bh78m7hxwup0o" path="res://vehicle.gd" id="1_andsp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_owshx"]
+size = Vector3(1.665, 0.28, 2.99)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_owshx"]
+size = Vector3(1.665, 0.28, 2.99)
+
+[sub_resource type="TorusMesh" id="TorusMesh_owshx"]
+inner_radius = 0.08
+outer_radius = 0.362
+
+[node name="Vehicle" type="VehicleBody3D" unique_id=932975550]
+script = ExtResource("1_andsp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=943847785]
+mesh = SubResource("BoxMesh_owshx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1415000235]
+shape = SubResource("BoxShape3D_owshx")
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=2086342789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.236, 1.1)
+use_as_steering = true
+wheel_radius = 0.38
+suspension_stiffness = 29.17
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=395937629]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_owshx")
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=812491385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.236, -1.1)
+use_as_traction = true
+wheel_radius = 0.38
+suspension_stiffness = 29.17
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=1191871189]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_owshx")
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=1971051710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.236, -1.1)
+use_as_traction = true
+wheel_radius = 0.38
+suspension_stiffness = 29.17
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=1424350446]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_owshx")
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=168475463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.236, 1.1)
+use_as_steering = true
+wheel_radius = 0.38
+suspension_stiffness = 29.17
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=1327823798]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_owshx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1577268157]
+transform = Transform3D(-0.932897, -0.19858246, 0.30044684, 4.8204775e-08, 0.8342421, 0.55139834, -0.36014342, 0.51439786, -0.7782619, 1.7187605, 2.425745, -2.7940402)

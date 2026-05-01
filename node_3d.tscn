@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://l6jc2rsujw5t"]
+
+[ext_resource type="PackedScene" uid="uid://k2tyhpqh70pt" path="res://vehicle.tscn" id="1_a202f"]
+[ext_resource type="PackedScene" uid="uid://duxsipc1sw0md" path="res://block.tscn" id="2_noarx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a202f"]
+sky_material = SubResource("ProceduralSkyMaterial_4xowi")
+
+[sub_resource type="Environment" id="Environment_noarx"]
+background_mode = 2
+sky = SubResource("Sky_a202f")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xowi"]
+albedo_color = Color(0.24477637, 0.2447764, 0.24477637, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+material = SubResource("StandardMaterial3D_4xowi")
+size = Vector3(16.975, 14, 20.36)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_a202f"]
+data = PackedVector3Array(-8.4875, 7, 10.179999, 8.4875, 7, 10.179999, -8.4875, -7, 10.179999, 8.4875, 7, 10.179999, 8.4875, -7, 10.179999, -8.4875, -7, 10.179999, 8.4875, 7, -10.179999, -8.4875, 7, -10.179999, 8.4875, -7, -10.179999, -8.4875, 7, -10.179999, -8.4875, -7, -10.179999, 8.4875, -7, -10.179999, 8.4875, 7, 10.179999, 8.4875, 7, -10.179999, 8.4875, -7, 10.179999, 8.4875, 7, -10.179999, 8.4875, -7, -10.179999, 8.4875, -7, 10.179999, -8.4875, 7, -10.179999, -8.4875, 7, 10.179999, -8.4875, -7, -10.179999, -8.4875, 7, 10.179999, -8.4875, -7, 10.179999, -8.4875, -7, -10.179999, 8.4875, 7, 10.179999, -8.4875, 7, 10.179999, 8.4875, 7, -10.179999, -8.4875, 7, 10.179999, -8.4875, 7, -10.179999, 8.4875, 7, -10.179999, -8.4875, -7, 10.179999, 8.4875, -7, 10.179999, -8.4875, -7, -10.179999, 8.4875, -7, 10.179999, 8.4875, -7, -10.179999, -8.4875, -7, -10.179999)
+
+[node name="Node3D" type="Node3D" unique_id=1858459799]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1449666279]
+environment = SubResource("Environment_noarx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1296619172]
+transform = Transform3D(4.295, 0, 0, 0, 4.295, 0, 0, 0, 4.295, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1076444826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+mesh = SubResource("BoxMesh_4xowi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=954089213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+shape = SubResource("ConcavePolygonShape3D_a202f")
+
+[node name="Vehicle" parent="." unique_id=932975550 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.555027, 1.335958, -2.6960888)
+
+[node name="Block" parent="Vehicle" unique_id=439757406 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6400001, 0)
+
+[node name="Generic6DOFJoint3D2" type="Generic6DOFJoint3D" parent="Vehicle/Block" unique_id=280053709]
+node_a = NodePath("..")
+node_b = NodePath("../..")
+
+[node name="Block2" parent="Vehicle" unique_id=1264844428 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6400001, 1)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Vehicle/Block2" unique_id=359429344]
+node_a = NodePath("../../Block")
+node_b = NodePath("..")
+
+[node name="Block3" parent="Vehicle" unique_id=1695276752 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6399999, 0)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Vehicle/Block3" unique_id=1915213750]
+node_a = NodePath("../../Block")
+node_b = NodePath("..")
+
+[node name="Block4" parent="Vehicle" unique_id=838917925 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6399999, 1)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Vehicle/Block4" unique_id=979381621]
+node_a = NodePath("../../Block3")
+node_b = NodePath("..")
+
+[node name="Generic6DOFJoint3D2" type="Generic6DOFJoint3D" parent="Vehicle/Block4" unique_id=9677170]
+node_a = NodePath("../../Block2")
+node_b = NodePath("..")
+
+[node name="building" type="Node3D" parent="." unique_id=1467115220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.821317)
+
+[node name="Block" parent="building" unique_id=1146101012 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4999988, 0)
+
+[node name="Generic6DOFJoint3D2" type="Generic6DOFJoint3D" parent="building/Block" unique_id=1844287341]
+node_a = NodePath("..")
+node_b = NodePath("../../../StaticBody3D")
+
+[node name="Block2" parent="building" unique_id=343256284 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4999988, 1)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="building/Block2" unique_id=984675334]
+node_a = NodePath("../../Block")
+node_b = NodePath("..")
+
+[node name="Block3" parent="building" unique_id=1625870010 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4999988, 0)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="building/Block3" unique_id=586767495]
+node_a = NodePath("../../Block")
+node_b = NodePath("..")
+
+[node name="Block4" parent="building" unique_id=123306951 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4999988, 1)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="building/Block4" unique_id=469791189]
+node_a = NodePath("../../Block3")
+node_b = NodePath("..")
+
+[node name="Generic6DOFJoint3D2" type="Generic6DOFJoint3D" parent="building/Block4" unique_id=910107171]
+node_a = NodePath("../../Block2")
+node_b = NodePath("..")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1351429076]
+transform = Transform3D(0.20308761, -0.734733, -0.64724255, 0.11411666, -0.6387527, 0.76090235, -0.9724879, -0.228391, -0.0458775, 0, 13.554633, 0)
